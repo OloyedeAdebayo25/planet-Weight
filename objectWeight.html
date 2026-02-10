@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+     body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url(galaxies.jpg.webp);
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 30px;
+            font-size: 32px;
+        }
+
+        .controls {
+            margin: 30px auto;
+        }
+        input, select, button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #4b4bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        button:hover {
+            background: #3737d6;
+        }
+        .result-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+            min-height: 250px;
+        }
+        .planet-container img {
+            width: 200px;
+            display: none;
+        }
+        .resultText {
+            font-size: 20px;
+        }
+
+        .rotate {
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .result-box {
+                flex-direction: column;
+                gap: 20px;
+            }
+            #planetImage {
+                width: 200px;
+            }
+            h1 {
+                font-size: 24px;
+            }
+            .resultText {
+                font-size: 16px;
+            }
+        }
+
+
+</style>
+<body>
+    <h1>Calculate the weight of an object on a planet</h1>
+
+    <div class="controls">
+        <input type="number" id="mass" placeholder="Mass in Kg">
+       <select id="planet">
+            <option value="">-- Select planet --</option>
+            <option value="mercury" data-image="Mercury.jpg">Mercury</option>
+            <option value="venus" data-image="Venus.jpg">Venus</option>
+            <option value="earth" data-image="Earth.jpg">Earth</option>
+            <option value="mars" data-image="mars-jpg.jpg">Mars</option>
+            <option value="jupiter" data-image="Jupiter.jpg">Jupiter</option>
+            <option value="saturn" data-image="Saturn.jpg">Saturn</option>
+            <option value="uranus" data-image="Uranus.jpg">Uranus</option>
+            <option value="neptune" data-image="Neptune.jpg">Neptune</option>
+            <option value="pluto" data-image="pluto.jpg">Pluto</option>
+        </select>
+    <button onclick="Calculate()">Calculate Weight</button>
+    </div>
+    <div class="result-box">
+        <!-- <div class="planet-container">
+             <img src="" alt="" id="planetImage">
+        </div> -->
+        <div id="previewWeight"></div>
+    <p id="resultText"></p>
+    <img id="planetImage" width="400">
+
+    </div>
+</body>
+</html>
+<script>
+     let massInput = document.getElementById('mass');
+     let planetSelect = document.getElementById("planet");
+    let result = document.getElementById("resultText");
+     planetImage = document.getElementById("planetImage");
+    const gravity = {
+            mercury: 3.70 ,
+            venus: 8.87,
+            earth: 9.81,
+            mars: 3.71,
+            jupiter: 24.79,
+            saturn: 10.44,
+            uranus: 8.69,
+            neptune: 11.15,
+            pluto: 0.62
+        };
+
+    function Calculate() {
+         const mass = parseFloat(massInput.value)
+         console.log(mass);
+
+         const planet = planetSelect.value;
+         console.log(planet);
+
+         if (!mass || !planet) {
+        alert("Please enter mass and select a planet.");
+        return;
+    }
+
+    let weight = mass * gravity[planet];
+    let selectedOption = planetSelect.options[planetSelect.selectedIndex];
+    planetImage.src = selectedOption.dataset.image;
+    planetImage.style.display = "block";
+    planetImage.classList.add("rotate");
+    console.log(weight);
+
+         result.innerHTML = `The weight of the object with mass ${mass}kg on ${planet} is ${weight.toFixed(2)} kg`
+
+    }
+
+    let user= {
+        name:'lucash'
+    }
+</script>
